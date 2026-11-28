@@ -1,0 +1,4194 @@
+{
+  "annotations": {
+    "sharedGovernanceReadonly": {
+      "note": "以下只读接口为共享治理/运维基座（存款、锁仓、TVL 上限、暂停），不属 M9 多源预言机校验业务面；逐函数分布见 byFunction 或 README §五；保留于只读子集仅为接口完整性，不代表业务写入路径。",
+      "decidedBy": "AH 2026-11-27",
+      "date": "2026-11-27",
+      "provenance": "手工附加字段（非工具生成），不影响 counts/abis/provenance 复算",
+      "byFunction": {
+        "deposits(address)": [
+          "M1",
+          "M9"
+        ],
+        "totalLocked()": [
+          "M1",
+          "M2d",
+          "M9"
+        ],
+        "tvlCap()": [
+          "M1",
+          "M2d",
+          "M9"
+        ],
+        "paused()": [
+          "M1",
+          "M2d",
+          "M9"
+        ]
+      }
+    },
+    "m9Identity": {
+      "decision": "防御公开（已公开）",
+      "decidedBy": "AH 2026-11-27",
+      "date": "2026-11-27",
+      "note": "M9 定位为防御公开已公开模块；其只读 ABI 子集随 manifest 提供，不改变公开身份。"
+    }
+  },
+  "schema": "abi-manifest/v1",
+  "generatedAtUTC": "2026-11-26T10:51:40.000Z",
+  "tool": {
+    "name": "ethers",
+    "version": "6.17.0",
+    "keccak": "ethers.id(signature)"
+  },
+  "conventions": {
+    "selector": "keccak256(canonical signature) first 4 bytes, lowercase hex, 0x-prefixed",
+    "topic0": "keccak256(canonical event signature) full 32 bytes, lowercase hex, 0x-prefixed",
+    "signature": "ABI canonical types (uint256 not uint; tuple -> (t1,t2) with array suffix preserved); no internalType aliases"
+  },
+  "provenance": [
+    {
+      "key": "M1",
+      "label": "M1SprintCore",
+      "path": "M1SprintCore.abi.json",
+      "bytes": 34513,
+      "sha256": "11ab6ec556d4bb495ec82536f3571c589e7d7c1526c3bf28b6c850bd66dc1167",
+      "entries": 95,
+      "entryTypes": {
+        "constructor": 1,
+        "error": 29,
+        "event": 17,
+        "function": 47,
+        "receive": 1
+      },
+      "group": "对外只读子集"
+    },
+    {
+      "key": "M2d",
+      "label": "M2dHABRegistryV2",
+      "path": "M2dHABRegistryV2.abi.json",
+      "bytes": 23627,
+      "sha256": "463c4f3f9b40ca40d9f70766eb80c30b273614768bcec2f41d248a68fd463195",
+      "entries": 72,
+      "entryTypes": {
+        "constructor": 1,
+        "error": 22,
+        "event": 14,
+        "function": 34,
+        "receive": 1
+      },
+      "group": "对外只读子集"
+    },
+    {
+      "key": "M9",
+      "label": "M9OracleGuardV2",
+      "path": "M9OracleGuardV2.abi.json",
+      "bytes": 30409,
+      "sha256": "abd72f3298c9b4a43cb313444f261b162849049f458230f6b81df1d6bc9b6c7d",
+      "entries": 87,
+      "entryTypes": {
+        "constructor": 1,
+        "error": 23,
+        "event": 16,
+        "function": 46,
+        "receive": 1
+      },
+      "group": "防御公开（已公开）·只读子集"
+    },
+    {
+      "key": "M4",
+      "label": "M4SedimentationRegistry.readonly",
+      "path": "M4SedimentationRegistry.readonly.abi.json",
+      "bytes": 2133,
+      "sha256": "0a35ecaffb3934f697dde44a494150f9ffefa71813936b7ffa26f956eff42673",
+      "entries": 5,
+      "entryTypes": {
+        "function": 3,
+        "event": 2
+      },
+      "group": "只读白名单（不并入对外子集）"
+    }
+  ],
+  "abis": {
+    "M1": {
+      "functions": [
+        {
+          "name": "DEFAULT_ADMIN_ROLE",
+          "signature": "DEFAULT_ADMIN_ROLE()",
+          "selector": "0xa217fddf",
+          "selectorNoPrefix": "a217fddf",
+          "topic0orKeccak": "0xa217fddfde7807bb766525e432eeeecaaf4de889a05e8df9fb827257fb978cf4",
+          "stateMutability": "view",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "ethersSighash": "DEFAULT_ADMIN_ROLE()"
+        },
+        {
+          "name": "EXEMPTOR_ROLE",
+          "signature": "EXEMPTOR_ROLE()",
+          "selector": "0x226018bc",
+          "selectorNoPrefix": "226018bc",
+          "topic0orKeccak": "0x226018bc510015a6ce8550a5c1721a8e5826eb7c565fe5906110f6dd37a10ebc",
+          "stateMutability": "view",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "ethersSighash": "EXEMPTOR_ROLE()"
+        },
+        {
+          "name": "MIN_UPGRADEABLE_LAYOUT_VERSION",
+          "signature": "MIN_UPGRADEABLE_LAYOUT_VERSION()",
+          "selector": "0x2ceb955c",
+          "selectorNoPrefix": "2ceb955c",
+          "topic0orKeccak": "0x2ceb955cfa58c3a8450a18f33d6f1a87bb46b4afef7629c3bf293816604b06a2",
+          "stateMutability": "view",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "ethersSighash": "MIN_UPGRADEABLE_LAYOUT_VERSION()"
+        },
+        {
+          "name": "MODULE_ID",
+          "signature": "MODULE_ID()",
+          "selector": "0xed2f21f5",
+          "selectorNoPrefix": "ed2f21f5",
+          "topic0orKeccak": "0xed2f21f56fb1271cb91ce9ae51aad6f7c5d4a06b5d67c75495304b05ea650748",
+          "stateMutability": "view",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "ethersSighash": "MODULE_ID()"
+        },
+        {
+          "name": "PAUSER_ROLE",
+          "signature": "PAUSER_ROLE()",
+          "selector": "0xe63ab1e9",
+          "selectorNoPrefix": "e63ab1e9",
+          "topic0orKeccak": "0xe63ab1e9105047561658ac3165e1299fe26595759c1b0c4013fb9a4343523ad1",
+          "stateMutability": "view",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "ethersSighash": "PAUSER_ROLE()"
+        },
+        {
+          "name": "REVIEWER_ROLE",
+          "signature": "REVIEWER_ROLE()",
+          "selector": "0x3b129a56",
+          "selectorNoPrefix": "3b129a56",
+          "topic0orKeccak": "0x3b129a564fb5e132896430e60e664c64ed3452093737b9ea549c948237b9bd8b",
+          "stateMutability": "view",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "ethersSighash": "REVIEWER_ROLE()"
+        },
+        {
+          "name": "STORAGE_LAYOUT_VERSION",
+          "signature": "STORAGE_LAYOUT_VERSION()",
+          "selector": "0xa19f05fc",
+          "selectorNoPrefix": "a19f05fc",
+          "topic0orKeccak": "0xa19f05fca77b6d1d4918c45f9d087e4cd3c17bc2d068705ba90f7d25b17e7a1b",
+          "stateMutability": "view",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "ethersSighash": "STORAGE_LAYOUT_VERSION()"
+        },
+        {
+          "name": "UPGRADER_ROLE",
+          "signature": "UPGRADER_ROLE()",
+          "selector": "0xf72c0d8b",
+          "selectorNoPrefix": "f72c0d8b",
+          "topic0orKeccak": "0xf72c0d8b1e01f4d1ee0bc71dfcceaaffeb2d075faa4bbed4f5d7d29decc67040",
+          "stateMutability": "view",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "ethersSighash": "UPGRADER_ROLE()"
+        },
+        {
+          "name": "UPGRADE_INTERFACE_VERSION",
+          "signature": "UPGRADE_INTERFACE_VERSION()",
+          "selector": "0xad3cb1cc",
+          "selectorNoPrefix": "ad3cb1cc",
+          "topic0orKeccak": "0xad3cb1cc5c2df3b903ea43f30f77a80ecfeefbed7932a4a8e68c92af99e41dfd",
+          "stateMutability": "view",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "string",
+              "canonicalType": "string",
+              "internalType": "string"
+            }
+          ],
+          "ethersSighash": "UPGRADE_INTERFACE_VERSION()"
+        },
+        {
+          "name": "activeRecords",
+          "signature": "activeRecords(address)",
+          "selector": "0x4442634a",
+          "selectorNoPrefix": "4442634a",
+          "topic0orKeccak": "0x4442634ac2ab2d35c011fc1dcaff4df4aa9285f1d375d66ffaba7652acfe7b53",
+          "stateMutability": "view",
+          "inputs": [
+            {
+              "name": "",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "ethersSighash": "activeRecords(address)"
+        },
+        {
+          "name": "anchorKeyOf",
+          "signature": "anchorKeyOf(address,bytes32)",
+          "selector": "0xc69b0bcb",
+          "selectorNoPrefix": "c69b0bcb",
+          "topic0orKeccak": "0xc69b0bcb60289b0379a5ed7eee72b62dd2b04137e0577be423304f3860977c3f",
+          "stateMutability": "view",
+          "inputs": [
+            {
+              "name": "submitter",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "contentHash",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "ethersSighash": "anchorKeyOf(address,bytes32)"
+        },
+        {
+          "name": "anchorMode",
+          "signature": "anchorMode()",
+          "selector": "0xb2b10516",
+          "selectorNoPrefix": "b2b10516",
+          "topic0orKeccak": "0xb2b10516a3da57673d6d6fca76455e7722ab485c5dd2f0dfa3dd6218073f3bd0",
+          "stateMutability": "view",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint8",
+              "canonicalType": "uint8",
+              "internalType": "uint8"
+            }
+          ],
+          "ethersSighash": "anchorMode()"
+        },
+        {
+          "name": "canBeEffective",
+          "signature": "canBeEffective(bytes32)",
+          "selector": "0xe087c42e",
+          "selectorNoPrefix": "e087c42e",
+          "topic0orKeccak": "0xe087c42e658df0c0a86536c33fb40180e4bbbe8eec3fdeff1bdb08a285356cea",
+          "stateMutability": "view",
+          "inputs": [
+            {
+              "name": "key",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "bool",
+              "canonicalType": "bool",
+              "internalType": "bool"
+            }
+          ],
+          "ethersSighash": "canBeEffective(bytes32)"
+        },
+        {
+          "name": "deposits",
+          "signature": "deposits(address)",
+          "selector": "0xfc7e286d",
+          "selectorNoPrefix": "fc7e286d",
+          "topic0orKeccak": "0xfc7e286d81333156f0d1a249696bc0e97bf2cb1f2d2825b120121f193e644b36",
+          "stateMutability": "view",
+          "inputs": [
+            {
+              "name": "",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "ethersSighash": "deposits(address)"
+        },
+        {
+          "name": "getDeposit",
+          "signature": "getDeposit(address)",
+          "selector": "0xe1254fba",
+          "selectorNoPrefix": "e1254fba",
+          "topic0orKeccak": "0xe1254fba8cfe89df05ada029d34936f39ed71c895c16077431bd4ac90ef83d47",
+          "stateMutability": "view",
+          "inputs": [
+            {
+              "name": "account",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "ethersSighash": "getDeposit(address)"
+        },
+        {
+          "name": "getMinUpgradeableLayoutVersion",
+          "signature": "getMinUpgradeableLayoutVersion()",
+          "selector": "0x2351d961",
+          "selectorNoPrefix": "2351d961",
+          "topic0orKeccak": "0x2351d961f807cfd82d518f118f539034e7fa1f85386e7098b0f32bb7a8a767b8",
+          "stateMutability": "pure",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "ethersSighash": "getMinUpgradeableLayoutVersion()"
+        },
+        {
+          "name": "getModuleId",
+          "signature": "getModuleId()",
+          "selector": "0x31c2462b",
+          "selectorNoPrefix": "31c2462b",
+          "topic0orKeccak": "0x31c2462bdf0ce2420e3ed8b62aa1e033ec5e1842d7cf09c4373b9988d6658027",
+          "stateMutability": "pure",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "ethersSighash": "getModuleId()"
+        },
+        {
+          "name": "getRecord",
+          "signature": "getRecord(bytes32)",
+          "selector": "0x213681cd",
+          "selectorNoPrefix": "213681cd",
+          "topic0orKeccak": "0x213681cdebd4de0e2c23ab0920ec4df296809662ba1cab8b2406bf8e5ef9bd8c",
+          "stateMutability": "view",
+          "inputs": [
+            {
+              "name": "key",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "",
+              "type": "uint8",
+              "canonicalType": "uint8",
+              "internalType": "enum M1SprintCore.RecordStatus"
+            },
+            {
+              "name": "",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "ethersSighash": "getRecord(bytes32)"
+        },
+        {
+          "name": "getRoleAdmin",
+          "signature": "getRoleAdmin(bytes32)",
+          "selector": "0x248a9ca3",
+          "selectorNoPrefix": "248a9ca3",
+          "topic0orKeccak": "0x248a9ca39e7e298ea3bbd193e7d36b87492efea84ff513fd03940aaa5bc0d98f",
+          "stateMutability": "view",
+          "inputs": [
+            {
+              "name": "role",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "ethersSighash": "getRoleAdmin(bytes32)"
+        },
+        {
+          "name": "getStorageLayoutVersion",
+          "signature": "getStorageLayoutVersion()",
+          "selector": "0x11ecd5be",
+          "selectorNoPrefix": "11ecd5be",
+          "topic0orKeccak": "0x11ecd5be00c45496acf3335df5ae923319eaa97f311d96c97bf7d6f4a057e215",
+          "stateMutability": "pure",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "ethersSighash": "getStorageLayoutVersion()"
+        },
+        {
+          "name": "hasRole",
+          "signature": "hasRole(bytes32,address)",
+          "selector": "0x91d14854",
+          "selectorNoPrefix": "91d14854",
+          "topic0orKeccak": "0x91d1485424b278bc736d5d34907ed48280c7188845bc82b33370da2b4dc1194e",
+          "stateMutability": "view",
+          "inputs": [
+            {
+              "name": "role",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "account",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "bool",
+              "canonicalType": "bool",
+              "internalType": "bool"
+            }
+          ],
+          "ethersSighash": "hasRole(bytes32,address)"
+        },
+        {
+          "name": "isBufferExempted",
+          "signature": "isBufferExempted(bytes32)",
+          "selector": "0x5895cc8f",
+          "selectorNoPrefix": "5895cc8f",
+          "topic0orKeccak": "0x5895cc8f90a489b6279eafa705dc82841b758be0769972d9f7c0dbc4596eac27",
+          "stateMutability": "view",
+          "inputs": [
+            {
+              "name": "key",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "bool",
+              "canonicalType": "bool",
+              "internalType": "bool"
+            }
+          ],
+          "ethersSighash": "isBufferExempted(bytes32)"
+        },
+        {
+          "name": "maxBufferSeconds",
+          "signature": "maxBufferSeconds()",
+          "selector": "0x471788c2",
+          "selectorNoPrefix": "471788c2",
+          "topic0orKeccak": "0x471788c2aef8feccfaefa1a64a66d84f64eadb156c997f6ce65b5a35855f1cc5",
+          "stateMutability": "view",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "ethersSighash": "maxBufferSeconds()"
+        },
+        {
+          "name": "maxRecords",
+          "signature": "maxRecords()",
+          "selector": "0x7b0a3a8d",
+          "selectorNoPrefix": "7b0a3a8d",
+          "topic0orKeccak": "0x7b0a3a8d382801b4ecf3225f3de46ea309739b90306ee7700b58c21aeb937f5c",
+          "stateMutability": "view",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "ethersSighash": "maxRecords()"
+        },
+        {
+          "name": "minBufferSeconds",
+          "signature": "minBufferSeconds()",
+          "selector": "0x07c02ce4",
+          "selectorNoPrefix": "07c02ce4",
+          "topic0orKeccak": "0x07c02ce49e5e2569f8d444826735685b4e7a4cfc64766ae44748f9a3d4a9136e",
+          "stateMutability": "view",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "ethersSighash": "minBufferSeconds()"
+        },
+        {
+          "name": "paused",
+          "signature": "paused()",
+          "selector": "0x5c975abb",
+          "selectorNoPrefix": "5c975abb",
+          "topic0orKeccak": "0x5c975abbf8c4d6efa68fc896e233763eb503f2318260b7bf59b19412913788b2",
+          "stateMutability": "view",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "bool",
+              "canonicalType": "bool",
+              "internalType": "bool"
+            }
+          ],
+          "ethersSighash": "paused()"
+        },
+        {
+          "name": "proxiableUUID",
+          "signature": "proxiableUUID()",
+          "selector": "0x52d1902d",
+          "selectorNoPrefix": "52d1902d",
+          "topic0orKeccak": "0x52d1902ddf94a87b87c42e6ab3aff7da3c30beb57dc65dd86cb2543522a55a4c",
+          "stateMutability": "view",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "ethersSighash": "proxiableUUID()"
+        },
+        {
+          "name": "recordCount",
+          "signature": "recordCount()",
+          "selector": "0x900407bc",
+          "selectorNoPrefix": "900407bc",
+          "topic0orKeccak": "0x900407bc7ae0d7dd104dabb598634e8d0871ebce26e37a54e549adcc11dc0cc6",
+          "stateMutability": "view",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "ethersSighash": "recordCount()"
+        },
+        {
+          "name": "recordKeyAt",
+          "signature": "recordKeyAt(uint256)",
+          "selector": "0x9e118530",
+          "selectorNoPrefix": "9e118530",
+          "topic0orKeccak": "0x9e11853098371cb353a536009837586a14d754919750b11d2d580d9a0a30d211",
+          "stateMutability": "view",
+          "inputs": [
+            {
+              "name": "index",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "ethersSighash": "recordKeyAt(uint256)"
+        },
+        {
+          "name": "supportsInterface",
+          "signature": "supportsInterface(bytes4)",
+          "selector": "0x01ffc9a7",
+          "selectorNoPrefix": "01ffc9a7",
+          "topic0orKeccak": "0x01ffc9a7a5cef8baa21ed3c5c0d7e23accb804b619e9333b597f47a0d84076e2",
+          "stateMutability": "view",
+          "inputs": [
+            {
+              "name": "interfaceId",
+              "type": "bytes4",
+              "canonicalType": "bytes4",
+              "internalType": "bytes4"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "bool",
+              "canonicalType": "bool",
+              "internalType": "bool"
+            }
+          ],
+          "ethersSighash": "supportsInterface(bytes4)"
+        },
+        {
+          "name": "totalLocked",
+          "signature": "totalLocked()",
+          "selector": "0x56891412",
+          "selectorNoPrefix": "56891412",
+          "topic0orKeccak": "0x56891412182c273479b33c58769b941751a195c3809789fec189a4b5cd2ce6bd",
+          "stateMutability": "view",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "ethersSighash": "totalLocked()"
+        },
+        {
+          "name": "tvlCap",
+          "signature": "tvlCap()",
+          "selector": "0x3f23fa1a",
+          "selectorNoPrefix": "3f23fa1a",
+          "topic0orKeccak": "0x3f23fa1a481487eadee6e43bd22ce53e1c2abc65652bf2f1b8606fffca054301",
+          "stateMutability": "view",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "ethersSighash": "tvlCap()"
+        },
+        {
+          "name": "version",
+          "signature": "version()",
+          "selector": "0x54fd4d50",
+          "selectorNoPrefix": "54fd4d50",
+          "topic0orKeccak": "0x54fd4d50fce680dbc2593d9e893064bfa880e5642d0036394e1a1849f7fc0749",
+          "stateMutability": "view",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "ethersSighash": "version()"
+        }
+      ],
+      "events": [
+        {
+          "name": "BufferExempted",
+          "signature": "BufferExempted(bytes32,bytes32,address,bytes32)",
+          "topic0": "0x2403819bb57c956c0f33b873a8100d8cd227a028d478fe3b1d7fb0ff340fe83f",
+          "topic0NoPrefix": "2403819bb57c956c0f33b873a8100d8cd227a028d478fe3b1d7fb0ff340fe83f",
+          "anonymous": false,
+          "inputs": [
+            {
+              "name": "contentHash",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32",
+              "indexed": true
+            },
+            {
+              "name": "key",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32",
+              "indexed": true
+            },
+            {
+              "name": "operator",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address",
+              "indexed": true
+            },
+            {
+              "name": "reasonHash",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32",
+              "indexed": false
+            }
+          ],
+          "ethersSighash": "BufferExempted(bytes32,bytes32,address,bytes32)"
+        },
+        {
+          "name": "BufferExemptionRevoked",
+          "signature": "BufferExemptionRevoked(bytes32,bytes32,address)",
+          "topic0": "0x890a23bd47e297f2d6e012c56d0634345502c3eca7e2a5958bc2c6ff7c51b16e",
+          "topic0NoPrefix": "890a23bd47e297f2d6e012c56d0634345502c3eca7e2a5958bc2c6ff7c51b16e",
+          "anonymous": false,
+          "inputs": [
+            {
+              "name": "contentHash",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32",
+              "indexed": true
+            },
+            {
+              "name": "key",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32",
+              "indexed": true
+            },
+            {
+              "name": "operator",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address",
+              "indexed": true
+            }
+          ],
+          "ethersSighash": "BufferExemptionRevoked(bytes32,bytes32,address)"
+        },
+        {
+          "name": "DepositWithdrawn",
+          "signature": "DepositWithdrawn(address,uint256)",
+          "topic0": "0x4482101800a5c2e900f4156e57e05e19ffd7b366cde579553d723fd3abb2180e",
+          "topic0NoPrefix": "4482101800a5c2e900f4156e57e05e19ffd7b366cde579553d723fd3abb2180e",
+          "anonymous": false,
+          "inputs": [
+            {
+              "name": "account",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address",
+              "indexed": true
+            },
+            {
+              "name": "amount",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256",
+              "indexed": false
+            }
+          ],
+          "ethersSighash": "DepositWithdrawn(address,uint256)"
+        },
+        {
+          "name": "Initialized",
+          "signature": "Initialized(uint64)",
+          "topic0": "0xc7f505b2f371ae2175ee4913f4499e1f2633a7b5936321eed1cdaeb6115181d2",
+          "topic0NoPrefix": "c7f505b2f371ae2175ee4913f4499e1f2633a7b5936321eed1cdaeb6115181d2",
+          "anonymous": false,
+          "inputs": [
+            {
+              "name": "version",
+              "type": "uint64",
+              "canonicalType": "uint64",
+              "internalType": "uint64",
+              "indexed": false
+            }
+          ],
+          "ethersSighash": "Initialized(uint64)"
+        },
+        {
+          "name": "Locked",
+          "signature": "Locked(address,uint256,uint256)",
+          "topic0": "0xd4665e3049283582ba6f9eba07a5b3e12dab49e02da99e8927a47af5d134bea5",
+          "topic0NoPrefix": "d4665e3049283582ba6f9eba07a5b3e12dab49e02da99e8927a47af5d134bea5",
+          "anonymous": false,
+          "inputs": [
+            {
+              "name": "account",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address",
+              "indexed": true
+            },
+            {
+              "name": "amount",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256",
+              "indexed": false
+            },
+            {
+              "name": "totalLocked",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256",
+              "indexed": false
+            }
+          ],
+          "ethersSighash": "Locked(address,uint256,uint256)"
+        },
+        {
+          "name": "Paused",
+          "signature": "Paused(address)",
+          "topic0": "0x62e78cea01bee320cd4e420270b5ea74000d11b0c9f74754ebdbfc544b05a258",
+          "topic0NoPrefix": "62e78cea01bee320cd4e420270b5ea74000d11b0c9f74754ebdbfc544b05a258",
+          "anonymous": false,
+          "inputs": [
+            {
+              "name": "account",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address",
+              "indexed": false
+            }
+          ],
+          "ethersSighash": "Paused(address)"
+        },
+        {
+          "name": "RecordArchived",
+          "signature": "RecordArchived(bytes32,bytes32)",
+          "topic0": "0x4d395c463378f02bc50a5322c4f958e3b8c40f20c97e9b9dfcd5a96d1a57f624",
+          "topic0NoPrefix": "4d395c463378f02bc50a5322c4f958e3b8c40f20c97e9b9dfcd5a96d1a57f624",
+          "anonymous": false,
+          "inputs": [
+            {
+              "name": "contentHash",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32",
+              "indexed": true
+            },
+            {
+              "name": "key",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32",
+              "indexed": true
+            }
+          ],
+          "ethersSighash": "RecordArchived(bytes32,bytes32)"
+        },
+        {
+          "name": "RecordReviewed",
+          "signature": "RecordReviewed(bytes32,bytes32,address,bytes32,uint8)",
+          "topic0": "0x5f3431cb4d4336f6c3527345c59c3215f8f8d6412a9ad65203dcaf22eeeb730e",
+          "topic0NoPrefix": "5f3431cb4d4336f6c3527345c59c3215f8f8d6412a9ad65203dcaf22eeeb730e",
+          "anonymous": false,
+          "inputs": [
+            {
+              "name": "contentHash",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32",
+              "indexed": true
+            },
+            {
+              "name": "key",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32",
+              "indexed": true
+            },
+            {
+              "name": "reviewer",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address",
+              "indexed": true
+            },
+            {
+              "name": "reviewHash",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32",
+              "indexed": false
+            },
+            {
+              "name": "newStatus",
+              "type": "uint8",
+              "canonicalType": "uint8",
+              "internalType": "enum M1SprintCore.RecordStatus",
+              "indexed": false
+            }
+          ],
+          "ethersSighash": "RecordReviewed(bytes32,bytes32,address,bytes32,uint8)"
+        },
+        {
+          "name": "RecordSubmitted",
+          "signature": "RecordSubmitted(bytes32,bytes32,address,uint256,uint256)",
+          "topic0": "0x1eaf8418cae92cdac4725ee86a26034bf7d0aefeb2c888b1c7c5358043e667a3",
+          "topic0NoPrefix": "1eaf8418cae92cdac4725ee86a26034bf7d0aefeb2c888b1c7c5358043e667a3",
+          "anonymous": false,
+          "inputs": [
+            {
+              "name": "contentHash",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32",
+              "indexed": true
+            },
+            {
+              "name": "key",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32",
+              "indexed": true
+            },
+            {
+              "name": "submitter",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address",
+              "indexed": true
+            },
+            {
+              "name": "effectiveAt",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256",
+              "indexed": false
+            },
+            {
+              "name": "bufferSeconds",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256",
+              "indexed": false
+            }
+          ],
+          "ethersSighash": "RecordSubmitted(bytes32,bytes32,address,uint256,uint256)"
+        },
+        {
+          "name": "RoleAdminChanged",
+          "signature": "RoleAdminChanged(bytes32,bytes32,bytes32)",
+          "topic0": "0xbd79b86ffe0ab8e8776151514217cd7cacd52c909f66475c3af44e129f0b00ff",
+          "topic0NoPrefix": "bd79b86ffe0ab8e8776151514217cd7cacd52c909f66475c3af44e129f0b00ff",
+          "anonymous": false,
+          "inputs": [
+            {
+              "name": "role",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32",
+              "indexed": true
+            },
+            {
+              "name": "previousAdminRole",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32",
+              "indexed": true
+            },
+            {
+              "name": "newAdminRole",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32",
+              "indexed": true
+            }
+          ],
+          "ethersSighash": "RoleAdminChanged(bytes32,bytes32,bytes32)"
+        },
+        {
+          "name": "RoleGranted",
+          "signature": "RoleGranted(bytes32,address,address)",
+          "topic0": "0x2f8788117e7eff1d82e926ec794901d17c78024a50270940304540a733656f0d",
+          "topic0NoPrefix": "2f8788117e7eff1d82e926ec794901d17c78024a50270940304540a733656f0d",
+          "anonymous": false,
+          "inputs": [
+            {
+              "name": "role",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32",
+              "indexed": true
+            },
+            {
+              "name": "account",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address",
+              "indexed": true
+            },
+            {
+              "name": "sender",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address",
+              "indexed": true
+            }
+          ],
+          "ethersSighash": "RoleGranted(bytes32,address,address)"
+        },
+        {
+          "name": "RoleRevoked",
+          "signature": "RoleRevoked(bytes32,address,address)",
+          "topic0": "0xf6391f5c32d9c69d2a47ea670b442974b53935d1edc7fd64eb21e047a839171b",
+          "topic0NoPrefix": "f6391f5c32d9c69d2a47ea670b442974b53935d1edc7fd64eb21e047a839171b",
+          "anonymous": false,
+          "inputs": [
+            {
+              "name": "role",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32",
+              "indexed": true
+            },
+            {
+              "name": "account",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address",
+              "indexed": true
+            },
+            {
+              "name": "sender",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address",
+              "indexed": true
+            }
+          ],
+          "ethersSighash": "RoleRevoked(bytes32,address,address)"
+        },
+        {
+          "name": "TVLCapUpdated",
+          "signature": "TVLCapUpdated(uint256,uint256,address)",
+          "topic0": "0xca01dd94a8d88d0e0b20923262c51cbe5b4ecdd13a74ca409d0101783aa939e4",
+          "topic0NoPrefix": "ca01dd94a8d88d0e0b20923262c51cbe5b4ecdd13a74ca409d0101783aa939e4",
+          "anonymous": false,
+          "inputs": [
+            {
+              "name": "oldCap",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256",
+              "indexed": false
+            },
+            {
+              "name": "newCap",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256",
+              "indexed": false
+            },
+            {
+              "name": "operator",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address",
+              "indexed": false
+            }
+          ],
+          "ethersSighash": "TVLCapUpdated(uint256,uint256,address)"
+        },
+        {
+          "name": "Unlocked",
+          "signature": "Unlocked(address,uint256,uint256)",
+          "topic0": "0x3f2f29fa02cc34566ac167b446be0be9e0254cac18eda93b2dfe6a7a7c8affb9",
+          "topic0NoPrefix": "3f2f29fa02cc34566ac167b446be0be9e0254cac18eda93b2dfe6a7a7c8affb9",
+          "anonymous": false,
+          "inputs": [
+            {
+              "name": "account",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address",
+              "indexed": true
+            },
+            {
+              "name": "amount",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256",
+              "indexed": false
+            },
+            {
+              "name": "totalLocked",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256",
+              "indexed": false
+            }
+          ],
+          "ethersSighash": "Unlocked(address,uint256,uint256)"
+        },
+        {
+          "name": "Unpaused",
+          "signature": "Unpaused(address)",
+          "topic0": "0x5db9ee0a495bf2e6ff9c91a7834c1ba4fdd244a5e8aa4e537bd38aeae4b073aa",
+          "topic0NoPrefix": "5db9ee0a495bf2e6ff9c91a7834c1ba4fdd244a5e8aa4e537bd38aeae4b073aa",
+          "anonymous": false,
+          "inputs": [
+            {
+              "name": "account",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address",
+              "indexed": false
+            }
+          ],
+          "ethersSighash": "Unpaused(address)"
+        },
+        {
+          "name": "Upgraded",
+          "signature": "Upgraded(address)",
+          "topic0": "0xbc7cd75a20ee27fd9adebab32041f755214dbc6bffa90cc0225b39da2e5c2d3b",
+          "topic0NoPrefix": "bc7cd75a20ee27fd9adebab32041f755214dbc6bffa90cc0225b39da2e5c2d3b",
+          "anonymous": false,
+          "inputs": [
+            {
+              "name": "implementation",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address",
+              "indexed": true
+            }
+          ],
+          "ethersSighash": "Upgraded(address)"
+        },
+        {
+          "name": "VersionUpgraded",
+          "signature": "VersionUpgraded(uint256,address)",
+          "topic0": "0xd1badcc6f40e5f9c3d7081062d62bbe458489faba5572c3e0aef3c68e0860769",
+          "topic0NoPrefix": "d1badcc6f40e5f9c3d7081062d62bbe458489faba5572c3e0aef3c68e0860769",
+          "anonymous": false,
+          "inputs": [
+            {
+              "name": "newVersion",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256",
+              "indexed": false
+            },
+            {
+              "name": "newImplementation",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address",
+              "indexed": false
+            }
+          ],
+          "ethersSighash": "VersionUpgraded(uint256,address)"
+        }
+      ],
+      "errors": [
+        {
+          "name": "AccessControlBadConfirmation",
+          "signature": "AccessControlBadConfirmation()",
+          "inputs": [],
+          "ethersSighash": "AccessControlBadConfirmation()"
+        },
+        {
+          "name": "AccessControlUnauthorizedAccount",
+          "signature": "AccessControlUnauthorizedAccount(address,bytes32)",
+          "inputs": [
+            {
+              "name": "account",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "neededRole",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "ethersSighash": "AccessControlUnauthorizedAccount(address,bytes32)"
+        },
+        {
+          "name": "AddressEmptyCode",
+          "signature": "AddressEmptyCode(address)",
+          "inputs": [
+            {
+              "name": "target",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address"
+            }
+          ],
+          "ethersSighash": "AddressEmptyCode(address)"
+        },
+        {
+          "name": "AlreadyExists",
+          "signature": "AlreadyExists()",
+          "inputs": [],
+          "ethersSighash": "AlreadyExists()"
+        },
+        {
+          "name": "BufferNotElapsed",
+          "signature": "BufferNotElapsed(uint256)",
+          "inputs": [
+            {
+              "name": "effectiveAt",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "ethersSighash": "BufferNotElapsed(uint256)"
+        },
+        {
+          "name": "ERC1967InvalidImplementation",
+          "signature": "ERC1967InvalidImplementation(address)",
+          "inputs": [
+            {
+              "name": "implementation",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address"
+            }
+          ],
+          "ethersSighash": "ERC1967InvalidImplementation(address)"
+        },
+        {
+          "name": "ERC1967NonPayable",
+          "signature": "ERC1967NonPayable()",
+          "inputs": [],
+          "ethersSighash": "ERC1967NonPayable()"
+        },
+        {
+          "name": "EnforcedPause",
+          "signature": "EnforcedPause()",
+          "inputs": [],
+          "ethersSighash": "EnforcedPause()"
+        },
+        {
+          "name": "ExpectedPause",
+          "signature": "ExpectedPause()",
+          "inputs": [],
+          "ethersSighash": "ExpectedPause()"
+        },
+        {
+          "name": "FailedCall",
+          "signature": "FailedCall()",
+          "inputs": [],
+          "ethersSighash": "FailedCall()"
+        },
+        {
+          "name": "InvalidAnchorMode",
+          "signature": "InvalidAnchorMode(uint8)",
+          "inputs": [
+            {
+              "name": "anchorMode",
+              "type": "uint8",
+              "canonicalType": "uint8",
+              "internalType": "uint8"
+            }
+          ],
+          "ethersSighash": "InvalidAnchorMode(uint8)"
+        },
+        {
+          "name": "InvalidBuffer",
+          "signature": "InvalidBuffer(uint256)",
+          "inputs": [
+            {
+              "name": "bufferSeconds",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "ethersSighash": "InvalidBuffer(uint256)"
+        },
+        {
+          "name": "InvalidBufferConfig",
+          "signature": "InvalidBufferConfig(uint256,uint256)",
+          "inputs": [
+            {
+              "name": "minBufferSeconds",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "maxBufferSeconds",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "ethersSighash": "InvalidBufferConfig(uint256,uint256)"
+        },
+        {
+          "name": "InvalidExemption",
+          "signature": "InvalidExemption()",
+          "inputs": [],
+          "ethersSighash": "InvalidExemption()"
+        },
+        {
+          "name": "InvalidInitialization",
+          "signature": "InvalidInitialization()",
+          "inputs": [],
+          "ethersSighash": "InvalidInitialization()"
+        },
+        {
+          "name": "InvalidRecordLimit",
+          "signature": "InvalidRecordLimit(uint256)",
+          "inputs": [
+            {
+              "name": "maxRecords",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "ethersSighash": "InvalidRecordLimit(uint256)"
+        },
+        {
+          "name": "InvalidStatusTransition",
+          "signature": "InvalidStatusTransition(uint8,uint8)",
+          "inputs": [
+            {
+              "name": "from",
+              "type": "uint8",
+              "canonicalType": "uint8",
+              "internalType": "enum M1SprintCore.RecordStatus"
+            },
+            {
+              "name": "to",
+              "type": "uint8",
+              "canonicalType": "uint8",
+              "internalType": "enum M1SprintCore.RecordStatus"
+            }
+          ],
+          "ethersSighash": "InvalidStatusTransition(uint8,uint8)"
+        },
+        {
+          "name": "NotAuthorized",
+          "signature": "NotAuthorized()",
+          "inputs": [],
+          "ethersSighash": "NotAuthorized()"
+        },
+        {
+          "name": "NotExempted",
+          "signature": "NotExempted()",
+          "inputs": [],
+          "ethersSighash": "NotExempted()"
+        },
+        {
+          "name": "NotInitializing",
+          "signature": "NotInitializing()",
+          "inputs": [],
+          "ethersSighash": "NotInitializing()"
+        },
+        {
+          "name": "RecordLimitExceeded",
+          "signature": "RecordLimitExceeded(uint256)",
+          "inputs": [
+            {
+              "name": "maxRecords",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "ethersSighash": "RecordLimitExceeded(uint256)"
+        },
+        {
+          "name": "RecordNotFound",
+          "signature": "RecordNotFound()",
+          "inputs": [],
+          "ethersSighash": "RecordNotFound()"
+        },
+        {
+          "name": "ReentrancyDetected",
+          "signature": "ReentrancyDetected()",
+          "inputs": [],
+          "ethersSighash": "ReentrancyDetected()"
+        },
+        {
+          "name": "TVLCapExceeded",
+          "signature": "TVLCapExceeded(uint256,uint256)",
+          "inputs": [
+            {
+              "name": "totalLocked",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "tvlCap",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "ethersSighash": "TVLCapExceeded(uint256,uint256)"
+        },
+        {
+          "name": "TimestampOverflow",
+          "signature": "TimestampOverflow(uint256)",
+          "inputs": [
+            {
+              "name": "value",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "ethersSighash": "TimestampOverflow(uint256)"
+        },
+        {
+          "name": "UUPSUnauthorizedCallContext",
+          "signature": "UUPSUnauthorizedCallContext()",
+          "inputs": [],
+          "ethersSighash": "UUPSUnauthorizedCallContext()"
+        },
+        {
+          "name": "UUPSUnsupportedProxiableUUID",
+          "signature": "UUPSUnsupportedProxiableUUID(bytes32)",
+          "inputs": [
+            {
+              "name": "slot",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "ethersSighash": "UUPSUnsupportedProxiableUUID(bytes32)"
+        },
+        {
+          "name": "ZeroAddress",
+          "signature": "ZeroAddress()",
+          "inputs": [],
+          "ethersSighash": "ZeroAddress()"
+        },
+        {
+          "name": "ZeroAmount",
+          "signature": "ZeroAmount()",
+          "inputs": [],
+          "ethersSighash": "ZeroAmount()"
+        }
+      ],
+      "constructor": [],
+      "receive": []
+    },
+    "M2d": {
+      "functions": [
+        {
+          "name": "DEFAULT_ADMIN_ROLE",
+          "signature": "DEFAULT_ADMIN_ROLE()",
+          "selector": "0xa217fddf",
+          "selectorNoPrefix": "a217fddf",
+          "topic0orKeccak": "0xa217fddfde7807bb766525e432eeeecaaf4de889a05e8df9fb827257fb978cf4",
+          "stateMutability": "view",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "ethersSighash": "DEFAULT_ADMIN_ROLE()"
+        },
+        {
+          "name": "MIN_UPGRADEABLE_LAYOUT_VERSION",
+          "signature": "MIN_UPGRADEABLE_LAYOUT_VERSION()",
+          "selector": "0x2ceb955c",
+          "selectorNoPrefix": "2ceb955c",
+          "topic0orKeccak": "0x2ceb955cfa58c3a8450a18f33d6f1a87bb46b4afef7629c3bf293816604b06a2",
+          "stateMutability": "view",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "ethersSighash": "MIN_UPGRADEABLE_LAYOUT_VERSION()"
+        },
+        {
+          "name": "MODULE_ID",
+          "signature": "MODULE_ID()",
+          "selector": "0xed2f21f5",
+          "selectorNoPrefix": "ed2f21f5",
+          "topic0orKeccak": "0xed2f21f56fb1271cb91ce9ae51aad6f7c5d4a06b5d67c75495304b05ea650748",
+          "stateMutability": "view",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "ethersSighash": "MODULE_ID()"
+        },
+        {
+          "name": "PAUSER_ROLE",
+          "signature": "PAUSER_ROLE()",
+          "selector": "0xe63ab1e9",
+          "selectorNoPrefix": "e63ab1e9",
+          "topic0orKeccak": "0xe63ab1e9105047561658ac3165e1299fe26595759c1b0c4013fb9a4343523ad1",
+          "stateMutability": "view",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "ethersSighash": "PAUSER_ROLE()"
+        },
+        {
+          "name": "REVIEWER_ROLE",
+          "signature": "REVIEWER_ROLE()",
+          "selector": "0x3b129a56",
+          "selectorNoPrefix": "3b129a56",
+          "topic0orKeccak": "0x3b129a564fb5e132896430e60e664c64ed3452093737b9ea549c948237b9bd8b",
+          "stateMutability": "view",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "ethersSighash": "REVIEWER_ROLE()"
+        },
+        {
+          "name": "STORAGE_LAYOUT_VERSION",
+          "signature": "STORAGE_LAYOUT_VERSION()",
+          "selector": "0xa19f05fc",
+          "selectorNoPrefix": "a19f05fc",
+          "topic0orKeccak": "0xa19f05fca77b6d1d4918c45f9d087e4cd3c17bc2d068705ba90f7d25b17e7a1b",
+          "stateMutability": "view",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "ethersSighash": "STORAGE_LAYOUT_VERSION()"
+        },
+        {
+          "name": "UPGRADER_ROLE",
+          "signature": "UPGRADER_ROLE()",
+          "selector": "0xf72c0d8b",
+          "selectorNoPrefix": "f72c0d8b",
+          "topic0orKeccak": "0xf72c0d8b1e01f4d1ee0bc71dfcceaaffeb2d075faa4bbed4f5d7d29decc67040",
+          "stateMutability": "view",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "ethersSighash": "UPGRADER_ROLE()"
+        },
+        {
+          "name": "UPGRADE_INTERFACE_VERSION",
+          "signature": "UPGRADE_INTERFACE_VERSION()",
+          "selector": "0xad3cb1cc",
+          "selectorNoPrefix": "ad3cb1cc",
+          "topic0orKeccak": "0xad3cb1cc5c2df3b903ea43f30f77a80ecfeefbed7932a4a8e68c92af99e41dfd",
+          "stateMutability": "view",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "string",
+              "canonicalType": "string",
+              "internalType": "string"
+            }
+          ],
+          "ethersSighash": "UPGRADE_INTERFACE_VERSION()"
+        },
+        {
+          "name": "getHAB",
+          "signature": "getHAB(bytes32)",
+          "selector": "0x30c4db29",
+          "selectorNoPrefix": "30c4db29",
+          "topic0orKeccak": "0x30c4db29107573ea6fbbe6bd1a5729d87142ec5625efb0c570c5fe3a7f8ca1af",
+          "stateMutability": "view",
+          "inputs": [
+            {
+              "name": "contentHash",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "",
+              "type": "uint8",
+              "canonicalType": "uint8",
+              "internalType": "enum M2dHABRegistryV2.HABStatus"
+            },
+            {
+              "name": "",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address"
+            }
+          ],
+          "ethersSighash": "getHAB(bytes32)"
+        },
+        {
+          "name": "getMinUpgradeableLayoutVersion",
+          "signature": "getMinUpgradeableLayoutVersion()",
+          "selector": "0x2351d961",
+          "selectorNoPrefix": "2351d961",
+          "topic0orKeccak": "0x2351d961f807cfd82d518f118f539034e7fa1f85386e7098b0f32bb7a8a767b8",
+          "stateMutability": "pure",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "ethersSighash": "getMinUpgradeableLayoutVersion()"
+        },
+        {
+          "name": "getModuleId",
+          "signature": "getModuleId()",
+          "selector": "0x31c2462b",
+          "selectorNoPrefix": "31c2462b",
+          "topic0orKeccak": "0x31c2462bdf0ce2420e3ed8b62aa1e033ec5e1842d7cf09c4373b9988d6658027",
+          "stateMutability": "pure",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "ethersSighash": "getModuleId()"
+        },
+        {
+          "name": "getRoleAdmin",
+          "signature": "getRoleAdmin(bytes32)",
+          "selector": "0x248a9ca3",
+          "selectorNoPrefix": "248a9ca3",
+          "topic0orKeccak": "0x248a9ca39e7e298ea3bbd193e7d36b87492efea84ff513fd03940aaa5bc0d98f",
+          "stateMutability": "view",
+          "inputs": [
+            {
+              "name": "role",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "ethersSighash": "getRoleAdmin(bytes32)"
+        },
+        {
+          "name": "getStorageLayoutVersion",
+          "signature": "getStorageLayoutVersion()",
+          "selector": "0x11ecd5be",
+          "selectorNoPrefix": "11ecd5be",
+          "topic0orKeccak": "0x11ecd5be00c45496acf3335df5ae923319eaa97f311d96c97bf7d6f4a057e215",
+          "stateMutability": "pure",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "ethersSighash": "getStorageLayoutVersion()"
+        },
+        {
+          "name": "hasRole",
+          "signature": "hasRole(bytes32,address)",
+          "selector": "0x91d14854",
+          "selectorNoPrefix": "91d14854",
+          "topic0orKeccak": "0x91d1485424b278bc736d5d34907ed48280c7188845bc82b33370da2b4dc1194e",
+          "stateMutability": "view",
+          "inputs": [
+            {
+              "name": "role",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "account",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "bool",
+              "canonicalType": "bool",
+              "internalType": "bool"
+            }
+          ],
+          "ethersSighash": "hasRole(bytes32,address)"
+        },
+        {
+          "name": "paused",
+          "signature": "paused()",
+          "selector": "0x5c975abb",
+          "selectorNoPrefix": "5c975abb",
+          "topic0orKeccak": "0x5c975abbf8c4d6efa68fc896e233763eb503f2318260b7bf59b19412913788b2",
+          "stateMutability": "view",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "bool",
+              "canonicalType": "bool",
+              "internalType": "bool"
+            }
+          ],
+          "ethersSighash": "paused()"
+        },
+        {
+          "name": "proxiableUUID",
+          "signature": "proxiableUUID()",
+          "selector": "0x52d1902d",
+          "selectorNoPrefix": "52d1902d",
+          "topic0orKeccak": "0x52d1902ddf94a87b87c42e6ab3aff7da3c30beb57dc65dd86cb2543522a55a4c",
+          "stateMutability": "view",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "ethersSighash": "proxiableUUID()"
+        },
+        {
+          "name": "recordCount",
+          "signature": "recordCount()",
+          "selector": "0x900407bc",
+          "selectorNoPrefix": "900407bc",
+          "topic0orKeccak": "0x900407bc7ae0d7dd104dabb598634e8d0871ebce26e37a54e549adcc11dc0cc6",
+          "stateMutability": "view",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "ethersSighash": "recordCount()"
+        },
+        {
+          "name": "recordKeyAt",
+          "signature": "recordKeyAt(uint256)",
+          "selector": "0x9e118530",
+          "selectorNoPrefix": "9e118530",
+          "topic0orKeccak": "0x9e11853098371cb353a536009837586a14d754919750b11d2d580d9a0a30d211",
+          "stateMutability": "view",
+          "inputs": [
+            {
+              "name": "index",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "ethersSighash": "recordKeyAt(uint256)"
+        },
+        {
+          "name": "supportsInterface",
+          "signature": "supportsInterface(bytes4)",
+          "selector": "0x01ffc9a7",
+          "selectorNoPrefix": "01ffc9a7",
+          "topic0orKeccak": "0x01ffc9a7a5cef8baa21ed3c5c0d7e23accb804b619e9333b597f47a0d84076e2",
+          "stateMutability": "view",
+          "inputs": [
+            {
+              "name": "interfaceId",
+              "type": "bytes4",
+              "canonicalType": "bytes4",
+              "internalType": "bytes4"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "bool",
+              "canonicalType": "bool",
+              "internalType": "bool"
+            }
+          ],
+          "ethersSighash": "supportsInterface(bytes4)"
+        },
+        {
+          "name": "totalLocked",
+          "signature": "totalLocked()",
+          "selector": "0x56891412",
+          "selectorNoPrefix": "56891412",
+          "topic0orKeccak": "0x56891412182c273479b33c58769b941751a195c3809789fec189a4b5cd2ce6bd",
+          "stateMutability": "view",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "ethersSighash": "totalLocked()"
+        },
+        {
+          "name": "tvlCap",
+          "signature": "tvlCap()",
+          "selector": "0x3f23fa1a",
+          "selectorNoPrefix": "3f23fa1a",
+          "topic0orKeccak": "0x3f23fa1a481487eadee6e43bd22ce53e1c2abc65652bf2f1b8606fffca054301",
+          "stateMutability": "view",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "ethersSighash": "tvlCap()"
+        },
+        {
+          "name": "version",
+          "signature": "version()",
+          "selector": "0x54fd4d50",
+          "selectorNoPrefix": "54fd4d50",
+          "topic0orKeccak": "0x54fd4d50fce680dbc2593d9e893064bfa880e5642d0036394e1a1849f7fc0749",
+          "stateMutability": "view",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "ethersSighash": "version()"
+        }
+      ],
+      "events": [
+        {
+          "name": "HABRegistered",
+          "signature": "HABRegistered(bytes32,address,bytes32,uint256)",
+          "topic0": "0x6a7159904b7f6cf8880f6f51115ef2c850709a3fccc8ef713dd25c02a22e6d5b",
+          "topic0NoPrefix": "6a7159904b7f6cf8880f6f51115ef2c850709a3fccc8ef713dd25c02a22e6d5b",
+          "anonymous": false,
+          "inputs": [
+            {
+              "name": "contentHash",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32",
+              "indexed": true
+            },
+            {
+              "name": "submitter",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address",
+              "indexed": true
+            },
+            {
+              "name": "subjectHash",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32",
+              "indexed": false
+            },
+            {
+              "name": "timestamp",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256",
+              "indexed": false
+            }
+          ],
+          "ethersSighash": "HABRegistered(bytes32,address,bytes32,uint256)"
+        },
+        {
+          "name": "HABRejected",
+          "signature": "HABRejected(bytes32,address)",
+          "topic0": "0xe95c87c66b72b1b84d7aefaead0a175c17924c27b2519169f95f32add7265010",
+          "topic0NoPrefix": "e95c87c66b72b1b84d7aefaead0a175c17924c27b2519169f95f32add7265010",
+          "anonymous": false,
+          "inputs": [
+            {
+              "name": "contentHash",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32",
+              "indexed": true
+            },
+            {
+              "name": "reviewer",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address",
+              "indexed": true
+            }
+          ],
+          "ethersSighash": "HABRejected(bytes32,address)"
+        },
+        {
+          "name": "HABRevoked",
+          "signature": "HABRevoked(bytes32,address)",
+          "topic0": "0x45aba4a90d3f377222e313b4572877c9adf585d1dea0d42f7f7d1fcde15c0226",
+          "topic0NoPrefix": "45aba4a90d3f377222e313b4572877c9adf585d1dea0d42f7f7d1fcde15c0226",
+          "anonymous": false,
+          "inputs": [
+            {
+              "name": "contentHash",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32",
+              "indexed": true
+            },
+            {
+              "name": "operator",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address",
+              "indexed": true
+            }
+          ],
+          "ethersSighash": "HABRevoked(bytes32,address)"
+        },
+        {
+          "name": "Initialized",
+          "signature": "Initialized(uint64)",
+          "topic0": "0xc7f505b2f371ae2175ee4913f4499e1f2633a7b5936321eed1cdaeb6115181d2",
+          "topic0NoPrefix": "c7f505b2f371ae2175ee4913f4499e1f2633a7b5936321eed1cdaeb6115181d2",
+          "anonymous": false,
+          "inputs": [
+            {
+              "name": "version",
+              "type": "uint64",
+              "canonicalType": "uint64",
+              "internalType": "uint64",
+              "indexed": false
+            }
+          ],
+          "ethersSighash": "Initialized(uint64)"
+        },
+        {
+          "name": "Locked",
+          "signature": "Locked(address,uint256,uint256)",
+          "topic0": "0xd4665e3049283582ba6f9eba07a5b3e12dab49e02da99e8927a47af5d134bea5",
+          "topic0NoPrefix": "d4665e3049283582ba6f9eba07a5b3e12dab49e02da99e8927a47af5d134bea5",
+          "anonymous": false,
+          "inputs": [
+            {
+              "name": "account",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address",
+              "indexed": true
+            },
+            {
+              "name": "amount",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256",
+              "indexed": false
+            },
+            {
+              "name": "totalLocked",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256",
+              "indexed": false
+            }
+          ],
+          "ethersSighash": "Locked(address,uint256,uint256)"
+        },
+        {
+          "name": "Paused",
+          "signature": "Paused(address)",
+          "topic0": "0x62e78cea01bee320cd4e420270b5ea74000d11b0c9f74754ebdbfc544b05a258",
+          "topic0NoPrefix": "62e78cea01bee320cd4e420270b5ea74000d11b0c9f74754ebdbfc544b05a258",
+          "anonymous": false,
+          "inputs": [
+            {
+              "name": "account",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address",
+              "indexed": false
+            }
+          ],
+          "ethersSighash": "Paused(address)"
+        },
+        {
+          "name": "RoleAdminChanged",
+          "signature": "RoleAdminChanged(bytes32,bytes32,bytes32)",
+          "topic0": "0xbd79b86ffe0ab8e8776151514217cd7cacd52c909f66475c3af44e129f0b00ff",
+          "topic0NoPrefix": "bd79b86ffe0ab8e8776151514217cd7cacd52c909f66475c3af44e129f0b00ff",
+          "anonymous": false,
+          "inputs": [
+            {
+              "name": "role",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32",
+              "indexed": true
+            },
+            {
+              "name": "previousAdminRole",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32",
+              "indexed": true
+            },
+            {
+              "name": "newAdminRole",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32",
+              "indexed": true
+            }
+          ],
+          "ethersSighash": "RoleAdminChanged(bytes32,bytes32,bytes32)"
+        },
+        {
+          "name": "RoleGranted",
+          "signature": "RoleGranted(bytes32,address,address)",
+          "topic0": "0x2f8788117e7eff1d82e926ec794901d17c78024a50270940304540a733656f0d",
+          "topic0NoPrefix": "2f8788117e7eff1d82e926ec794901d17c78024a50270940304540a733656f0d",
+          "anonymous": false,
+          "inputs": [
+            {
+              "name": "role",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32",
+              "indexed": true
+            },
+            {
+              "name": "account",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address",
+              "indexed": true
+            },
+            {
+              "name": "sender",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address",
+              "indexed": true
+            }
+          ],
+          "ethersSighash": "RoleGranted(bytes32,address,address)"
+        },
+        {
+          "name": "RoleRevoked",
+          "signature": "RoleRevoked(bytes32,address,address)",
+          "topic0": "0xf6391f5c32d9c69d2a47ea670b442974b53935d1edc7fd64eb21e047a839171b",
+          "topic0NoPrefix": "f6391f5c32d9c69d2a47ea670b442974b53935d1edc7fd64eb21e047a839171b",
+          "anonymous": false,
+          "inputs": [
+            {
+              "name": "role",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32",
+              "indexed": true
+            },
+            {
+              "name": "account",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address",
+              "indexed": true
+            },
+            {
+              "name": "sender",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address",
+              "indexed": true
+            }
+          ],
+          "ethersSighash": "RoleRevoked(bytes32,address,address)"
+        },
+        {
+          "name": "TVLCapUpdated",
+          "signature": "TVLCapUpdated(uint256,uint256,address)",
+          "topic0": "0xca01dd94a8d88d0e0b20923262c51cbe5b4ecdd13a74ca409d0101783aa939e4",
+          "topic0NoPrefix": "ca01dd94a8d88d0e0b20923262c51cbe5b4ecdd13a74ca409d0101783aa939e4",
+          "anonymous": false,
+          "inputs": [
+            {
+              "name": "oldCap",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256",
+              "indexed": false
+            },
+            {
+              "name": "newCap",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256",
+              "indexed": false
+            },
+            {
+              "name": "operator",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address",
+              "indexed": false
+            }
+          ],
+          "ethersSighash": "TVLCapUpdated(uint256,uint256,address)"
+        },
+        {
+          "name": "Unlocked",
+          "signature": "Unlocked(address,uint256,uint256)",
+          "topic0": "0x3f2f29fa02cc34566ac167b446be0be9e0254cac18eda93b2dfe6a7a7c8affb9",
+          "topic0NoPrefix": "3f2f29fa02cc34566ac167b446be0be9e0254cac18eda93b2dfe6a7a7c8affb9",
+          "anonymous": false,
+          "inputs": [
+            {
+              "name": "account",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address",
+              "indexed": true
+            },
+            {
+              "name": "amount",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256",
+              "indexed": false
+            },
+            {
+              "name": "totalLocked",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256",
+              "indexed": false
+            }
+          ],
+          "ethersSighash": "Unlocked(address,uint256,uint256)"
+        },
+        {
+          "name": "Unpaused",
+          "signature": "Unpaused(address)",
+          "topic0": "0x5db9ee0a495bf2e6ff9c91a7834c1ba4fdd244a5e8aa4e537bd38aeae4b073aa",
+          "topic0NoPrefix": "5db9ee0a495bf2e6ff9c91a7834c1ba4fdd244a5e8aa4e537bd38aeae4b073aa",
+          "anonymous": false,
+          "inputs": [
+            {
+              "name": "account",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address",
+              "indexed": false
+            }
+          ],
+          "ethersSighash": "Unpaused(address)"
+        },
+        {
+          "name": "Upgraded",
+          "signature": "Upgraded(address)",
+          "topic0": "0xbc7cd75a20ee27fd9adebab32041f755214dbc6bffa90cc0225b39da2e5c2d3b",
+          "topic0NoPrefix": "bc7cd75a20ee27fd9adebab32041f755214dbc6bffa90cc0225b39da2e5c2d3b",
+          "anonymous": false,
+          "inputs": [
+            {
+              "name": "implementation",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address",
+              "indexed": true
+            }
+          ],
+          "ethersSighash": "Upgraded(address)"
+        },
+        {
+          "name": "VersionUpgraded",
+          "signature": "VersionUpgraded(uint256,address)",
+          "topic0": "0xd1badcc6f40e5f9c3d7081062d62bbe458489faba5572c3e0aef3c68e0860769",
+          "topic0NoPrefix": "d1badcc6f40e5f9c3d7081062d62bbe458489faba5572c3e0aef3c68e0860769",
+          "anonymous": false,
+          "inputs": [
+            {
+              "name": "newVersion",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256",
+              "indexed": false
+            },
+            {
+              "name": "newImplementation",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address",
+              "indexed": false
+            }
+          ],
+          "ethersSighash": "VersionUpgraded(uint256,address)"
+        }
+      ],
+      "errors": [
+        {
+          "name": "AccessControlBadConfirmation",
+          "signature": "AccessControlBadConfirmation()",
+          "inputs": [],
+          "ethersSighash": "AccessControlBadConfirmation()"
+        },
+        {
+          "name": "AccessControlUnauthorizedAccount",
+          "signature": "AccessControlUnauthorizedAccount(address,bytes32)",
+          "inputs": [
+            {
+              "name": "account",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "neededRole",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "ethersSighash": "AccessControlUnauthorizedAccount(address,bytes32)"
+        },
+        {
+          "name": "AddressEmptyCode",
+          "signature": "AddressEmptyCode(address)",
+          "inputs": [
+            {
+              "name": "target",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address"
+            }
+          ],
+          "ethersSighash": "AddressEmptyCode(address)"
+        },
+        {
+          "name": "AlreadyExists",
+          "signature": "AlreadyExists()",
+          "inputs": [],
+          "ethersSighash": "AlreadyExists()"
+        },
+        {
+          "name": "ERC1967InvalidImplementation",
+          "signature": "ERC1967InvalidImplementation(address)",
+          "inputs": [
+            {
+              "name": "implementation",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address"
+            }
+          ],
+          "ethersSighash": "ERC1967InvalidImplementation(address)"
+        },
+        {
+          "name": "ERC1967NonPayable",
+          "signature": "ERC1967NonPayable()",
+          "inputs": [],
+          "ethersSighash": "ERC1967NonPayable()"
+        },
+        {
+          "name": "EmptyHash",
+          "signature": "EmptyHash()",
+          "inputs": [],
+          "ethersSighash": "EmptyHash()"
+        },
+        {
+          "name": "EnforcedPause",
+          "signature": "EnforcedPause()",
+          "inputs": [],
+          "ethersSighash": "EnforcedPause()"
+        },
+        {
+          "name": "ExpectedPause",
+          "signature": "ExpectedPause()",
+          "inputs": [],
+          "ethersSighash": "ExpectedPause()"
+        },
+        {
+          "name": "FailedCall",
+          "signature": "FailedCall()",
+          "inputs": [],
+          "ethersSighash": "FailedCall()"
+        },
+        {
+          "name": "HABNotFound",
+          "signature": "HABNotFound()",
+          "inputs": [],
+          "ethersSighash": "HABNotFound()"
+        },
+        {
+          "name": "InvalidInitialization",
+          "signature": "InvalidInitialization()",
+          "inputs": [],
+          "ethersSighash": "InvalidInitialization()"
+        },
+        {
+          "name": "InvalidStatus",
+          "signature": "InvalidStatus()",
+          "inputs": [],
+          "ethersSighash": "InvalidStatus()"
+        },
+        {
+          "name": "NotAuthorized",
+          "signature": "NotAuthorized()",
+          "inputs": [],
+          "ethersSighash": "NotAuthorized()"
+        },
+        {
+          "name": "NotInitializing",
+          "signature": "NotInitializing()",
+          "inputs": [],
+          "ethersSighash": "NotInitializing()"
+        },
+        {
+          "name": "NotSubmitter",
+          "signature": "NotSubmitter()",
+          "inputs": [],
+          "ethersSighash": "NotSubmitter()"
+        },
+        {
+          "name": "ReentrancyDetected",
+          "signature": "ReentrancyDetected()",
+          "inputs": [],
+          "ethersSighash": "ReentrancyDetected()"
+        },
+        {
+          "name": "TVLCapExceeded",
+          "signature": "TVLCapExceeded(uint256,uint256)",
+          "inputs": [
+            {
+              "name": "totalLocked",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "tvlCap",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "ethersSighash": "TVLCapExceeded(uint256,uint256)"
+        },
+        {
+          "name": "UUPSUnauthorizedCallContext",
+          "signature": "UUPSUnauthorizedCallContext()",
+          "inputs": [],
+          "ethersSighash": "UUPSUnauthorizedCallContext()"
+        },
+        {
+          "name": "UUPSUnsupportedProxiableUUID",
+          "signature": "UUPSUnsupportedProxiableUUID(bytes32)",
+          "inputs": [
+            {
+              "name": "slot",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "ethersSighash": "UUPSUnsupportedProxiableUUID(bytes32)"
+        },
+        {
+          "name": "ZeroAddress",
+          "signature": "ZeroAddress()",
+          "inputs": [],
+          "ethersSighash": "ZeroAddress()"
+        },
+        {
+          "name": "ZeroAmount",
+          "signature": "ZeroAmount()",
+          "inputs": [],
+          "ethersSighash": "ZeroAmount()"
+        }
+      ],
+      "constructor": [],
+      "receive": []
+    },
+    "M9": {
+      "functions": [
+        {
+          "name": "DEFAULT_ADMIN_ROLE",
+          "signature": "DEFAULT_ADMIN_ROLE()",
+          "selector": "0xa217fddf",
+          "selectorNoPrefix": "a217fddf",
+          "topic0orKeccak": "0xa217fddfde7807bb766525e432eeeecaaf4de889a05e8df9fb827257fb978cf4",
+          "stateMutability": "view",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "ethersSighash": "DEFAULT_ADMIN_ROLE()"
+        },
+        {
+          "name": "MAX_SOURCES",
+          "signature": "MAX_SOURCES()",
+          "selector": "0x64aefc06",
+          "selectorNoPrefix": "64aefc06",
+          "topic0orKeccak": "0x64aefc064b36bb4a8bdc71d20754770c97a685668aa13a963c5a007f3d229952",
+          "stateMutability": "view",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "ethersSighash": "MAX_SOURCES()"
+        },
+        {
+          "name": "MIN_UPGRADEABLE_LAYOUT_VERSION",
+          "signature": "MIN_UPGRADEABLE_LAYOUT_VERSION()",
+          "selector": "0x2ceb955c",
+          "selectorNoPrefix": "2ceb955c",
+          "topic0orKeccak": "0x2ceb955cfa58c3a8450a18f33d6f1a87bb46b4afef7629c3bf293816604b06a2",
+          "stateMutability": "view",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "ethersSighash": "MIN_UPGRADEABLE_LAYOUT_VERSION()"
+        },
+        {
+          "name": "MODULE_ID",
+          "signature": "MODULE_ID()",
+          "selector": "0xed2f21f5",
+          "selectorNoPrefix": "ed2f21f5",
+          "topic0orKeccak": "0xed2f21f56fb1271cb91ce9ae51aad6f7c5d4a06b5d67c75495304b05ea650748",
+          "stateMutability": "view",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "ethersSighash": "MODULE_ID()"
+        },
+        {
+          "name": "PAUSER_ROLE",
+          "signature": "PAUSER_ROLE()",
+          "selector": "0xe63ab1e9",
+          "selectorNoPrefix": "e63ab1e9",
+          "topic0orKeccak": "0xe63ab1e9105047561658ac3165e1299fe26595759c1b0c4013fb9a4343523ad1",
+          "stateMutability": "view",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "ethersSighash": "PAUSER_ROLE()"
+        },
+        {
+          "name": "QUORUM_WEIGHT_DENOM",
+          "signature": "QUORUM_WEIGHT_DENOM()",
+          "selector": "0xfdeef195",
+          "selectorNoPrefix": "fdeef195",
+          "topic0orKeccak": "0xfdeef19556ac132d4f106ee016f323c9973fa6da69a0de49e8fd8f63390ef202",
+          "stateMutability": "view",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "ethersSighash": "QUORUM_WEIGHT_DENOM()"
+        },
+        {
+          "name": "REVIEWER_ROLE",
+          "signature": "REVIEWER_ROLE()",
+          "selector": "0x3b129a56",
+          "selectorNoPrefix": "3b129a56",
+          "topic0orKeccak": "0x3b129a564fb5e132896430e60e664c64ed3452093737b9ea549c948237b9bd8b",
+          "stateMutability": "view",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "ethersSighash": "REVIEWER_ROLE()"
+        },
+        {
+          "name": "STORAGE_LAYOUT_VERSION",
+          "signature": "STORAGE_LAYOUT_VERSION()",
+          "selector": "0xa19f05fc",
+          "selectorNoPrefix": "a19f05fc",
+          "topic0orKeccak": "0xa19f05fca77b6d1d4918c45f9d087e4cd3c17bc2d068705ba90f7d25b17e7a1b",
+          "stateMutability": "view",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "ethersSighash": "STORAGE_LAYOUT_VERSION()"
+        },
+        {
+          "name": "UPGRADER_ROLE",
+          "signature": "UPGRADER_ROLE()",
+          "selector": "0xf72c0d8b",
+          "selectorNoPrefix": "f72c0d8b",
+          "topic0orKeccak": "0xf72c0d8b1e01f4d1ee0bc71dfcceaaffeb2d075faa4bbed4f5d7d29decc67040",
+          "stateMutability": "view",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "ethersSighash": "UPGRADER_ROLE()"
+        },
+        {
+          "name": "UPGRADE_INTERFACE_VERSION",
+          "signature": "UPGRADE_INTERFACE_VERSION()",
+          "selector": "0xad3cb1cc",
+          "selectorNoPrefix": "ad3cb1cc",
+          "topic0orKeccak": "0xad3cb1cc5c2df3b903ea43f30f77a80ecfeefbed7932a4a8e68c92af99e41dfd",
+          "stateMutability": "view",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "string",
+              "canonicalType": "string",
+              "internalType": "string"
+            }
+          ],
+          "ethersSighash": "UPGRADE_INTERFACE_VERSION()"
+        },
+        {
+          "name": "deposits",
+          "signature": "deposits(address)",
+          "selector": "0xfc7e286d",
+          "selectorNoPrefix": "fc7e286d",
+          "topic0orKeccak": "0xfc7e286d81333156f0d1a249696bc0e97bf2cb1f2d2825b120121f193e644b36",
+          "stateMutability": "view",
+          "inputs": [
+            {
+              "name": "",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "ethersSighash": "deposits(address)"
+        },
+        {
+          "name": "eip712DomainSeparator",
+          "signature": "eip712DomainSeparator()",
+          "selector": "0x5b07fdd8",
+          "selectorNoPrefix": "5b07fdd8",
+          "topic0orKeccak": "0x5b07fdd8eb053e3b24fa5e4307e3a99a458ad0f03c1d5329d464a38752f45bef",
+          "stateMutability": "view",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "ethersSighash": "eip712DomainSeparator()"
+        },
+        {
+          "name": "getMinUpgradeableLayoutVersion",
+          "signature": "getMinUpgradeableLayoutVersion()",
+          "selector": "0x2351d961",
+          "selectorNoPrefix": "2351d961",
+          "topic0orKeccak": "0x2351d961f807cfd82d518f118f539034e7fa1f85386e7098b0f32bb7a8a767b8",
+          "stateMutability": "pure",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "ethersSighash": "getMinUpgradeableLayoutVersion()"
+        },
+        {
+          "name": "getModuleId",
+          "signature": "getModuleId()",
+          "selector": "0x31c2462b",
+          "selectorNoPrefix": "31c2462b",
+          "topic0orKeccak": "0x31c2462bdf0ce2420e3ed8b62aa1e033ec5e1842d7cf09c4373b9988d6658027",
+          "stateMutability": "pure",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "ethersSighash": "getModuleId()"
+        },
+        {
+          "name": "getReport",
+          "signature": "getReport(bytes32)",
+          "selector": "0x171c4f11",
+          "selectorNoPrefix": "171c4f11",
+          "topic0orKeccak": "0x171c4f110d1b239ab3cae8f702b3d54782ac3c045957dcb7d8c2b3bf555bdaf4",
+          "stateMutability": "view",
+          "inputs": [
+            {
+              "name": "payloadHash",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "ethersSighash": "getReport(bytes32)"
+        },
+        {
+          "name": "getRoleAdmin",
+          "signature": "getRoleAdmin(bytes32)",
+          "selector": "0x248a9ca3",
+          "selectorNoPrefix": "248a9ca3",
+          "topic0orKeccak": "0x248a9ca39e7e298ea3bbd193e7d36b87492efea84ff513fd03940aaa5bc0d98f",
+          "stateMutability": "view",
+          "inputs": [
+            {
+              "name": "role",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "ethersSighash": "getRoleAdmin(bytes32)"
+        },
+        {
+          "name": "getSource",
+          "signature": "getSource(address)",
+          "selector": "0x3ee8f248",
+          "selectorNoPrefix": "3ee8f248",
+          "topic0orKeccak": "0x3ee8f24883d21a36749a9a04342a4185d661bb07f5bfdc0e57b4e273f39a4965",
+          "stateMutability": "view",
+          "inputs": [
+            {
+              "name": "source",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "",
+              "type": "bool",
+              "canonicalType": "bool",
+              "internalType": "bool"
+            },
+            {
+              "name": "",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "ethersSighash": "getSource(address)"
+        },
+        {
+          "name": "getStorageLayoutVersion",
+          "signature": "getStorageLayoutVersion()",
+          "selector": "0x11ecd5be",
+          "selectorNoPrefix": "11ecd5be",
+          "topic0orKeccak": "0x11ecd5be00c45496acf3335df5ae923319eaa97f311d96c97bf7d6f4a057e215",
+          "stateMutability": "pure",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "ethersSighash": "getStorageLayoutVersion()"
+        },
+        {
+          "name": "hasRole",
+          "signature": "hasRole(bytes32,address)",
+          "selector": "0x91d14854",
+          "selectorNoPrefix": "91d14854",
+          "topic0orKeccak": "0x91d1485424b278bc736d5d34907ed48280c7188845bc82b33370da2b4dc1194e",
+          "stateMutability": "view",
+          "inputs": [
+            {
+              "name": "role",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "account",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "bool",
+              "canonicalType": "bool",
+              "internalType": "bool"
+            }
+          ],
+          "ethersSighash": "hasRole(bytes32,address)"
+        },
+        {
+          "name": "nonceCounter",
+          "signature": "nonceCounter()",
+          "selector": "0xde780bbd",
+          "selectorNoPrefix": "de780bbd",
+          "topic0orKeccak": "0xde780bbde312f30d9d9c77ee5a7c3ae9b46c4223ff88c805d01acacc4c388952",
+          "stateMutability": "view",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "ethersSighash": "nonceCounter()"
+        },
+        {
+          "name": "oracleSources",
+          "signature": "oracleSources(address)",
+          "selector": "0x34c160ee",
+          "selectorNoPrefix": "34c160ee",
+          "topic0orKeccak": "0x34c160eeb78af8deb403d4e3378d20cd8e4e21e04d0a2d6c9de71229f384daf8",
+          "stateMutability": "view",
+          "inputs": [
+            {
+              "name": "",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "addr",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "weight",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "active",
+              "type": "bool",
+              "canonicalType": "bool",
+              "internalType": "bool"
+            },
+            {
+              "name": "pubKeyFingerprint",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "ethersSighash": "oracleSources(address)"
+        },
+        {
+          "name": "paused",
+          "signature": "paused()",
+          "selector": "0x5c975abb",
+          "selectorNoPrefix": "5c975abb",
+          "topic0orKeccak": "0x5c975abbf8c4d6efa68fc896e233763eb503f2318260b7bf59b19412913788b2",
+          "stateMutability": "view",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "bool",
+              "canonicalType": "bool",
+              "internalType": "bool"
+            }
+          ],
+          "ethersSighash": "paused()"
+        },
+        {
+          "name": "proxiableUUID",
+          "signature": "proxiableUUID()",
+          "selector": "0x52d1902d",
+          "selectorNoPrefix": "52d1902d",
+          "topic0orKeccak": "0x52d1902ddf94a87b87c42e6ab3aff7da3c30beb57dc65dd86cb2543522a55a4c",
+          "stateMutability": "view",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "ethersSighash": "proxiableUUID()"
+        },
+        {
+          "name": "quorumThresholdBps",
+          "signature": "quorumThresholdBps()",
+          "selector": "0x3bec7f5b",
+          "selectorNoPrefix": "3bec7f5b",
+          "topic0orKeccak": "0x3bec7f5b978fd4734406f967c3776b020c010c4ec89831d2ff25ec56cda2deb6",
+          "stateMutability": "view",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "ethersSighash": "quorumThresholdBps()"
+        },
+        {
+          "name": "reports",
+          "signature": "reports(bytes32)",
+          "selector": "0xb39c4897",
+          "selectorNoPrefix": "b39c4897",
+          "topic0orKeccak": "0xb39c489775441ccafc191c0ebaac122eada2d9b8e47857c75c0bc52d3551354b",
+          "stateMutability": "view",
+          "inputs": [
+            {
+              "name": "",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "payloadHash",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "weightSum",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "reportTime",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "nonce",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "ethersSighash": "reports(bytes32)"
+        },
+        {
+          "name": "sourceCount",
+          "signature": "sourceCount()",
+          "selector": "0xc6076280",
+          "selectorNoPrefix": "c6076280",
+          "topic0orKeccak": "0xc6076280b118bbd5bb3b4072ccbb75444791f8fe1b2c9ec25dcfee70d4bbb530",
+          "stateMutability": "view",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "ethersSighash": "sourceCount()"
+        },
+        {
+          "name": "sourceList",
+          "signature": "sourceList(uint256)",
+          "selector": "0xaec0be13",
+          "selectorNoPrefix": "aec0be13",
+          "topic0orKeccak": "0xaec0be1382b9149f64896eb4f542db03c273c0fd8399388d2290458047ff9ded",
+          "stateMutability": "view",
+          "inputs": [
+            {
+              "name": "",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address"
+            }
+          ],
+          "ethersSighash": "sourceList(uint256)"
+        },
+        {
+          "name": "supportsInterface",
+          "signature": "supportsInterface(bytes4)",
+          "selector": "0x01ffc9a7",
+          "selectorNoPrefix": "01ffc9a7",
+          "topic0orKeccak": "0x01ffc9a7a5cef8baa21ed3c5c0d7e23accb804b619e9333b597f47a0d84076e2",
+          "stateMutability": "view",
+          "inputs": [
+            {
+              "name": "interfaceId",
+              "type": "bytes4",
+              "canonicalType": "bytes4",
+              "internalType": "bytes4"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "",
+              "type": "bool",
+              "canonicalType": "bool",
+              "internalType": "bool"
+            }
+          ],
+          "ethersSighash": "supportsInterface(bytes4)"
+        },
+        {
+          "name": "totalLocked",
+          "signature": "totalLocked()",
+          "selector": "0x56891412",
+          "selectorNoPrefix": "56891412",
+          "topic0orKeccak": "0x56891412182c273479b33c58769b941751a195c3809789fec189a4b5cd2ce6bd",
+          "stateMutability": "view",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "ethersSighash": "totalLocked()"
+        },
+        {
+          "name": "totalWeight",
+          "signature": "totalWeight()",
+          "selector": "0x96c82e57",
+          "selectorNoPrefix": "96c82e57",
+          "topic0orKeccak": "0x96c82e577bcb8022d7412bf86297bd6445ea69305352a736341948876e43ccec",
+          "stateMutability": "view",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "ethersSighash": "totalWeight()"
+        },
+        {
+          "name": "tvlCap",
+          "signature": "tvlCap()",
+          "selector": "0x3f23fa1a",
+          "selectorNoPrefix": "3f23fa1a",
+          "topic0orKeccak": "0x3f23fa1a481487eadee6e43bd22ce53e1c2abc65652bf2f1b8606fffca054301",
+          "stateMutability": "view",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "ethersSighash": "tvlCap()"
+        },
+        {
+          "name": "version",
+          "signature": "version()",
+          "selector": "0x54fd4d50",
+          "selectorNoPrefix": "54fd4d50",
+          "topic0orKeccak": "0x54fd4d50fce680dbc2593d9e893064bfa880e5642d0036394e1a1849f7fc0749",
+          "stateMutability": "view",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "ethersSighash": "version()"
+        }
+      ],
+      "events": [
+        {
+          "name": "Deposited",
+          "signature": "Deposited(address,uint256)",
+          "topic0": "0x2da466a7b24304f47e87fa2e1e5a81b9831ce54fec19055ce277ca2f39ba42c4",
+          "topic0NoPrefix": "2da466a7b24304f47e87fa2e1e5a81b9831ce54fec19055ce277ca2f39ba42c4",
+          "anonymous": false,
+          "inputs": [
+            {
+              "name": "account",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address",
+              "indexed": true
+            },
+            {
+              "name": "amount",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256",
+              "indexed": false
+            }
+          ],
+          "ethersSighash": "Deposited(address,uint256)"
+        },
+        {
+          "name": "Initialized",
+          "signature": "Initialized(uint64)",
+          "topic0": "0xc7f505b2f371ae2175ee4913f4499e1f2633a7b5936321eed1cdaeb6115181d2",
+          "topic0NoPrefix": "c7f505b2f371ae2175ee4913f4499e1f2633a7b5936321eed1cdaeb6115181d2",
+          "anonymous": false,
+          "inputs": [
+            {
+              "name": "version",
+              "type": "uint64",
+              "canonicalType": "uint64",
+              "internalType": "uint64",
+              "indexed": false
+            }
+          ],
+          "ethersSighash": "Initialized(uint64)"
+        },
+        {
+          "name": "Locked",
+          "signature": "Locked(address,uint256,uint256)",
+          "topic0": "0xd4665e3049283582ba6f9eba07a5b3e12dab49e02da99e8927a47af5d134bea5",
+          "topic0NoPrefix": "d4665e3049283582ba6f9eba07a5b3e12dab49e02da99e8927a47af5d134bea5",
+          "anonymous": false,
+          "inputs": [
+            {
+              "name": "account",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address",
+              "indexed": true
+            },
+            {
+              "name": "amount",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256",
+              "indexed": false
+            },
+            {
+              "name": "totalLocked",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256",
+              "indexed": false
+            }
+          ],
+          "ethersSighash": "Locked(address,uint256,uint256)"
+        },
+        {
+          "name": "OracleSourceRegistered",
+          "signature": "OracleSourceRegistered(address,uint256,bytes32)",
+          "topic0": "0xcaf50ffc64c3bb010028a8e8e0d935c4b5c3c22978840aab2fab71695b91181d",
+          "topic0NoPrefix": "caf50ffc64c3bb010028a8e8e0d935c4b5c3c22978840aab2fab71695b91181d",
+          "anonymous": false,
+          "inputs": [
+            {
+              "name": "source",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address",
+              "indexed": true
+            },
+            {
+              "name": "weight",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256",
+              "indexed": false
+            },
+            {
+              "name": "fp",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32",
+              "indexed": false
+            }
+          ],
+          "ethersSighash": "OracleSourceRegistered(address,uint256,bytes32)"
+        },
+        {
+          "name": "OracleSourceRemoved",
+          "signature": "OracleSourceRemoved(address)",
+          "topic0": "0xa695bd4ee2b4b8928b6a525bef1ae9d90034105f37bbf06fed73e86c8d1876f5",
+          "topic0NoPrefix": "a695bd4ee2b4b8928b6a525bef1ae9d90034105f37bbf06fed73e86c8d1876f5",
+          "anonymous": false,
+          "inputs": [
+            {
+              "name": "source",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address",
+              "indexed": true
+            }
+          ],
+          "ethersSighash": "OracleSourceRemoved(address)"
+        },
+        {
+          "name": "OracleVerified",
+          "signature": "OracleVerified(bytes32,address,uint256,uint256,address,bytes32)",
+          "topic0": "0x188ae0c04e4ccc06bd1ed1131a055419d629dcf0a320ff0a736d7b59563372e2",
+          "topic0NoPrefix": "188ae0c04e4ccc06bd1ed1131a055419d629dcf0a320ff0a736d7b59563372e2",
+          "anonymous": false,
+          "inputs": [
+            {
+              "name": "payloadHash",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32",
+              "indexed": true
+            },
+            {
+              "name": "source",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address",
+              "indexed": false
+            },
+            {
+              "name": "weightSum",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256",
+              "indexed": false
+            },
+            {
+              "name": "nonce",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256",
+              "indexed": false
+            },
+            {
+              "name": "verifier",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address",
+              "indexed": false
+            },
+            {
+              "name": "eip712Digest",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32",
+              "indexed": false
+            }
+          ],
+          "ethersSighash": "OracleVerified(bytes32,address,uint256,uint256,address,bytes32)"
+        },
+        {
+          "name": "Paused",
+          "signature": "Paused(address)",
+          "topic0": "0x62e78cea01bee320cd4e420270b5ea74000d11b0c9f74754ebdbfc544b05a258",
+          "topic0NoPrefix": "62e78cea01bee320cd4e420270b5ea74000d11b0c9f74754ebdbfc544b05a258",
+          "anonymous": false,
+          "inputs": [
+            {
+              "name": "account",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address",
+              "indexed": false
+            }
+          ],
+          "ethersSighash": "Paused(address)"
+        },
+        {
+          "name": "RoleAdminChanged",
+          "signature": "RoleAdminChanged(bytes32,bytes32,bytes32)",
+          "topic0": "0xbd79b86ffe0ab8e8776151514217cd7cacd52c909f66475c3af44e129f0b00ff",
+          "topic0NoPrefix": "bd79b86ffe0ab8e8776151514217cd7cacd52c909f66475c3af44e129f0b00ff",
+          "anonymous": false,
+          "inputs": [
+            {
+              "name": "role",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32",
+              "indexed": true
+            },
+            {
+              "name": "previousAdminRole",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32",
+              "indexed": true
+            },
+            {
+              "name": "newAdminRole",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32",
+              "indexed": true
+            }
+          ],
+          "ethersSighash": "RoleAdminChanged(bytes32,bytes32,bytes32)"
+        },
+        {
+          "name": "RoleGranted",
+          "signature": "RoleGranted(bytes32,address,address)",
+          "topic0": "0x2f8788117e7eff1d82e926ec794901d17c78024a50270940304540a733656f0d",
+          "topic0NoPrefix": "2f8788117e7eff1d82e926ec794901d17c78024a50270940304540a733656f0d",
+          "anonymous": false,
+          "inputs": [
+            {
+              "name": "role",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32",
+              "indexed": true
+            },
+            {
+              "name": "account",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address",
+              "indexed": true
+            },
+            {
+              "name": "sender",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address",
+              "indexed": true
+            }
+          ],
+          "ethersSighash": "RoleGranted(bytes32,address,address)"
+        },
+        {
+          "name": "RoleRevoked",
+          "signature": "RoleRevoked(bytes32,address,address)",
+          "topic0": "0xf6391f5c32d9c69d2a47ea670b442974b53935d1edc7fd64eb21e047a839171b",
+          "topic0NoPrefix": "f6391f5c32d9c69d2a47ea670b442974b53935d1edc7fd64eb21e047a839171b",
+          "anonymous": false,
+          "inputs": [
+            {
+              "name": "role",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32",
+              "indexed": true
+            },
+            {
+              "name": "account",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address",
+              "indexed": true
+            },
+            {
+              "name": "sender",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address",
+              "indexed": true
+            }
+          ],
+          "ethersSighash": "RoleRevoked(bytes32,address,address)"
+        },
+        {
+          "name": "TVLCapUpdated",
+          "signature": "TVLCapUpdated(uint256,uint256,address)",
+          "topic0": "0xca01dd94a8d88d0e0b20923262c51cbe5b4ecdd13a74ca409d0101783aa939e4",
+          "topic0NoPrefix": "ca01dd94a8d88d0e0b20923262c51cbe5b4ecdd13a74ca409d0101783aa939e4",
+          "anonymous": false,
+          "inputs": [
+            {
+              "name": "oldCap",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256",
+              "indexed": false
+            },
+            {
+              "name": "newCap",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256",
+              "indexed": false
+            },
+            {
+              "name": "operator",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address",
+              "indexed": false
+            }
+          ],
+          "ethersSighash": "TVLCapUpdated(uint256,uint256,address)"
+        },
+        {
+          "name": "Unlocked",
+          "signature": "Unlocked(address,uint256,uint256)",
+          "topic0": "0x3f2f29fa02cc34566ac167b446be0be9e0254cac18eda93b2dfe6a7a7c8affb9",
+          "topic0NoPrefix": "3f2f29fa02cc34566ac167b446be0be9e0254cac18eda93b2dfe6a7a7c8affb9",
+          "anonymous": false,
+          "inputs": [
+            {
+              "name": "account",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address",
+              "indexed": true
+            },
+            {
+              "name": "amount",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256",
+              "indexed": false
+            },
+            {
+              "name": "totalLocked",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256",
+              "indexed": false
+            }
+          ],
+          "ethersSighash": "Unlocked(address,uint256,uint256)"
+        },
+        {
+          "name": "Unpaused",
+          "signature": "Unpaused(address)",
+          "topic0": "0x5db9ee0a495bf2e6ff9c91a7834c1ba4fdd244a5e8aa4e537bd38aeae4b073aa",
+          "topic0NoPrefix": "5db9ee0a495bf2e6ff9c91a7834c1ba4fdd244a5e8aa4e537bd38aeae4b073aa",
+          "anonymous": false,
+          "inputs": [
+            {
+              "name": "account",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address",
+              "indexed": false
+            }
+          ],
+          "ethersSighash": "Unpaused(address)"
+        },
+        {
+          "name": "Upgraded",
+          "signature": "Upgraded(address)",
+          "topic0": "0xbc7cd75a20ee27fd9adebab32041f755214dbc6bffa90cc0225b39da2e5c2d3b",
+          "topic0NoPrefix": "bc7cd75a20ee27fd9adebab32041f755214dbc6bffa90cc0225b39da2e5c2d3b",
+          "anonymous": false,
+          "inputs": [
+            {
+              "name": "implementation",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address",
+              "indexed": true
+            }
+          ],
+          "ethersSighash": "Upgraded(address)"
+        },
+        {
+          "name": "VersionUpgraded",
+          "signature": "VersionUpgraded(uint256,address)",
+          "topic0": "0xd1badcc6f40e5f9c3d7081062d62bbe458489faba5572c3e0aef3c68e0860769",
+          "topic0NoPrefix": "d1badcc6f40e5f9c3d7081062d62bbe458489faba5572c3e0aef3c68e0860769",
+          "anonymous": false,
+          "inputs": [
+            {
+              "name": "newVersion",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256",
+              "indexed": false
+            },
+            {
+              "name": "newImplementation",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address",
+              "indexed": false
+            }
+          ],
+          "ethersSighash": "VersionUpgraded(uint256,address)"
+        },
+        {
+          "name": "Withdrawn",
+          "signature": "Withdrawn(address,uint256)",
+          "topic0": "0x7084f5476618d8e60b11ef0d7d3f06914655adb8793e28ff7f018d4c76d505d5",
+          "topic0NoPrefix": "7084f5476618d8e60b11ef0d7d3f06914655adb8793e28ff7f018d4c76d505d5",
+          "anonymous": false,
+          "inputs": [
+            {
+              "name": "account",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address",
+              "indexed": true
+            },
+            {
+              "name": "amount",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256",
+              "indexed": false
+            }
+          ],
+          "ethersSighash": "Withdrawn(address,uint256)"
+        }
+      ],
+      "errors": [
+        {
+          "name": "AccessControlBadConfirmation",
+          "signature": "AccessControlBadConfirmation()",
+          "inputs": [],
+          "ethersSighash": "AccessControlBadConfirmation()"
+        },
+        {
+          "name": "AccessControlUnauthorizedAccount",
+          "signature": "AccessControlUnauthorizedAccount(address,bytes32)",
+          "inputs": [
+            {
+              "name": "account",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "neededRole",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "ethersSighash": "AccessControlUnauthorizedAccount(address,bytes32)"
+        },
+        {
+          "name": "AddressEmptyCode",
+          "signature": "AddressEmptyCode(address)",
+          "inputs": [
+            {
+              "name": "target",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address"
+            }
+          ],
+          "ethersSighash": "AddressEmptyCode(address)"
+        },
+        {
+          "name": "AlreadyReported",
+          "signature": "AlreadyReported()",
+          "inputs": [],
+          "ethersSighash": "AlreadyReported()"
+        },
+        {
+          "name": "ERC1967InvalidImplementation",
+          "signature": "ERC1967InvalidImplementation(address)",
+          "inputs": [
+            {
+              "name": "implementation",
+              "type": "address",
+              "canonicalType": "address",
+              "internalType": "address"
+            }
+          ],
+          "ethersSighash": "ERC1967InvalidImplementation(address)"
+        },
+        {
+          "name": "ERC1967NonPayable",
+          "signature": "ERC1967NonPayable()",
+          "inputs": [],
+          "ethersSighash": "ERC1967NonPayable()"
+        },
+        {
+          "name": "EnforcedPause",
+          "signature": "EnforcedPause()",
+          "inputs": [],
+          "ethersSighash": "EnforcedPause()"
+        },
+        {
+          "name": "ExpectedPause",
+          "signature": "ExpectedPause()",
+          "inputs": [],
+          "ethersSighash": "ExpectedPause()"
+        },
+        {
+          "name": "FailedCall",
+          "signature": "FailedCall()",
+          "inputs": [],
+          "ethersSighash": "FailedCall()"
+        },
+        {
+          "name": "InvalidInitialization",
+          "signature": "InvalidInitialization()",
+          "inputs": [],
+          "ethersSighash": "InvalidInitialization()"
+        },
+        {
+          "name": "NotAuthorized",
+          "signature": "NotAuthorized()",
+          "inputs": [],
+          "ethersSighash": "NotAuthorized()"
+        },
+        {
+          "name": "NotInitializing",
+          "signature": "NotInitializing()",
+          "inputs": [],
+          "ethersSighash": "NotInitializing()"
+        },
+        {
+          "name": "QuorumNotMet",
+          "signature": "QuorumNotMet(uint256,uint256)",
+          "inputs": [
+            {
+              "name": "weightSum",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "required",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "ethersSighash": "QuorumNotMet(uint256,uint256)"
+        },
+        {
+          "name": "ReentrancyDetected",
+          "signature": "ReentrancyDetected()",
+          "inputs": [],
+          "ethersSighash": "ReentrancyDetected()"
+        },
+        {
+          "name": "ReentrantReport",
+          "signature": "ReentrantReport()",
+          "inputs": [],
+          "ethersSighash": "ReentrantReport()"
+        },
+        {
+          "name": "SourceNotActive",
+          "signature": "SourceNotActive()",
+          "inputs": [],
+          "ethersSighash": "SourceNotActive()"
+        },
+        {
+          "name": "TVLCapExceeded",
+          "signature": "TVLCapExceeded(uint256,uint256)",
+          "inputs": [
+            {
+              "name": "totalLocked",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "tvlCap",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "ethersSighash": "TVLCapExceeded(uint256,uint256)"
+        },
+        {
+          "name": "TooManySources",
+          "signature": "TooManySources()",
+          "inputs": [],
+          "ethersSighash": "TooManySources()"
+        },
+        {
+          "name": "UUPSUnauthorizedCallContext",
+          "signature": "UUPSUnauthorizedCallContext()",
+          "inputs": [],
+          "ethersSighash": "UUPSUnauthorizedCallContext()"
+        },
+        {
+          "name": "UUPSUnsupportedProxiableUUID",
+          "signature": "UUPSUnsupportedProxiableUUID(bytes32)",
+          "inputs": [
+            {
+              "name": "slot",
+              "type": "bytes32",
+              "canonicalType": "bytes32",
+              "internalType": "bytes32"
+            }
+          ],
+          "ethersSighash": "UUPSUnsupportedProxiableUUID(bytes32)"
+        },
+        {
+          "name": "ZeroAddress",
+          "signature": "ZeroAddress()",
+          "inputs": [],
+          "ethersSighash": "ZeroAddress()"
+        },
+        {
+          "name": "ZeroAmount",
+          "signature": "ZeroAmount()",
+          "inputs": [],
+          "ethersSighash": "ZeroAmount()"
+        },
+        {
+          "name": "ZeroWeight",
+          "signature": "ZeroWeight()",
+          "inputs": [],
+          "ethersSighash": "ZeroWeight()"
+        }
+      ],
+      "constructor": [],
+      "receive": []
+    },
+    "M4": {
+      "functions": [
+        {
+          "name": "getWindow",
+          "signature": "getWindow(uint256)",
+          "selector": "0x2ee70dc3",
+          "selectorNoPrefix": "2ee70dc3",
+          "topic0orKeccak": "0x2ee70dc344ba8379aaff94c6981cac6df0e75ca9872c81373aee0e00f887a655",
+          "stateMutability": "view",
+          "inputs": [
+            {
+              "name": "windowId",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "startTime",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "endTime",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "status",
+              "type": "uint8",
+              "canonicalType": "uint8",
+              "internalType": "uint8"
+            },
+            {
+              "name": "totalCCI",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "ethersSighash": "getWindow(uint256)"
+        },
+        {
+          "name": "getCCIState",
+          "signature": "getCCIState(uint256)",
+          "selector": "0xc25f601b",
+          "selectorNoPrefix": "c25f601b",
+          "topic0orKeccak": "0xc25f601b86d8f5ef5aaecfbbdd63d73072ffc9cfacf3b7213186fc069728dae2",
+          "stateMutability": "view",
+          "inputs": [
+            {
+              "name": "cciId",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "windowId",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "amount",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "score",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "active",
+              "type": "bool",
+              "canonicalType": "bool",
+              "internalType": "bool"
+            }
+          ],
+          "ethersSighash": "getCCIState(uint256)"
+        },
+        {
+          "name": "getWindowScore",
+          "signature": "getWindowScore(uint256)",
+          "selector": "0x05b6dc56",
+          "selectorNoPrefix": "05b6dc56",
+          "topic0orKeccak": "0x05b6dc56226e0e693e88a365498020ca834fa373b5ce077fa6384148a41b61ea",
+          "stateMutability": "view",
+          "inputs": [
+            {
+              "name": "windowId",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "score",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256"
+            }
+          ],
+          "ethersSighash": "getWindowScore(uint256)"
+        }
+      ],
+      "events": [
+        {
+          "name": "WindowClosed",
+          "signature": "WindowClosed(uint256,uint256,uint256)",
+          "topic0": "0xd10593986d3786bd50d1ef40c4e3e77689aad4ebe4a8bac07ccd3e9d554f66a3",
+          "topic0NoPrefix": "d10593986d3786bd50d1ef40c4e3e77689aad4ebe4a8bac07ccd3e9d554f66a3",
+          "anonymous": false,
+          "inputs": [
+            {
+              "name": "windowId",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256",
+              "indexed": true
+            },
+            {
+              "name": "endTime",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256",
+              "indexed": false
+            },
+            {
+              "name": "finalScore",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256",
+              "indexed": false
+            }
+          ],
+          "ethersSighash": "WindowClosed(uint256,uint256,uint256)"
+        },
+        {
+          "name": "WindowRolled",
+          "signature": "WindowRolled(uint256,uint256,uint256)",
+          "topic0": "0xe1274c8125aa46c7e28acbaf69d5bb7d2f27cf271fbc2fe53d286438ac640141",
+          "topic0NoPrefix": "e1274c8125aa46c7e28acbaf69d5bb7d2f27cf271fbc2fe53d286438ac640141",
+          "anonymous": false,
+          "inputs": [
+            {
+              "name": "prevWindowId",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256",
+              "indexed": true
+            },
+            {
+              "name": "newWindowId",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256",
+              "indexed": true
+            },
+            {
+              "name": "timestamp",
+              "type": "uint256",
+              "canonicalType": "uint256",
+              "internalType": "uint256",
+              "indexed": false
+            }
+          ],
+          "ethersSighash": "WindowRolled(uint256,uint256,uint256)"
+        }
+      ],
+      "errors": [],
+      "constructor": [],
+      "receive": [],
+      "scope": "readonly-whitelist-not-exported"
+    }
+  },
+  "counts": {
+    "functionsTotal": 90,
+    "selectorsTotal": 90,
+    "eventsTotal": 49,
+    "topicsTotal": 49,
+    "errorsTotal": 74,
+    "constructorTotal": 0,
+    "receiveTotal": 0,
+    "abiEntriesTotal": 213
+  },
+  "signatureCrosscheckMismatches": [],
+  "lastModifiedUTC": "2026-11-27",
+  "exportedContracts": [
+    "M1",
+    "M2d",
+    "M9"
+  ]
+}
